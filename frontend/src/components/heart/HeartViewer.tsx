@@ -4,6 +4,7 @@ import { Html, OrbitControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import { Maximize, Pause, Play, RotateCcw } from "lucide-react";
 import { Component, ReactNode, Suspense, useRef, useState, ComponentRef } from "react";
+import AnatomyPanel from "../anatomy/AnatomyPanel";
 import HeartModel from "./HeartModel";
 
 class ModelBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
@@ -53,7 +54,8 @@ export default function HeartViewer() {
   };
 
   return (
-    <main ref={stage} className="flex h-dvh flex-col bg-[#0a1424]">
+    <main ref={stage} className="flex min-h-dvh flex-col overflow-y-auto bg-[#0a1424] lg:h-dvh lg:flex-row">
+      <div className="flex h-dvh shrink-0 flex-col lg:h-full lg:min-w-0 lg:flex-1">
       <header className="px-5 py-4">
         <h1 className="text-xl font-semibold">CardioVision 3D</h1>
         <p className="text-sm text-slate-400">
@@ -97,6 +99,8 @@ export default function HeartViewer() {
         <a className="underline" href="https://vinish.dev/free-3d-models/">vinish.dev</a>, CC BY 4.0.
         Display stand hidden.
       </p>
+      </div>
+      <AnatomyPanel />
     </main>
   );
 }
