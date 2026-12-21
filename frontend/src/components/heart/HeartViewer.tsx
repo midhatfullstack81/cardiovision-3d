@@ -1,6 +1,7 @@
 "use client";
 
 import { Html, OrbitControls } from "@react-three/drei";
+import Link from "next/link";
 import { Canvas } from "@react-three/fiber";
 import { Maximize, Pause, Play, RotateCcw } from "lucide-react";
 import { Component, ReactNode, Suspense, useRef, useState, ComponentRef } from "react";
@@ -58,6 +59,7 @@ export default function HeartViewer() {
       <div className="flex h-dvh shrink-0 flex-col lg:h-full lg:min-w-0 lg:flex-1">
       <header className="px-5 py-4">
         <h1 className="text-xl font-semibold">CardioVision 3D</h1>
+        <Link href="/diseases" className="text-sm underline">Disease library</Link>
         <p className="text-sm text-slate-400">
           Drag to rotate, scroll or pinch to zoom. Educational visualization, not for diagnosis.
         </p>
