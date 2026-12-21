@@ -4,7 +4,7 @@ import { Html, OrbitControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import { Maximize, Pause, Play, RotateCcw } from "lucide-react";
 import { Component, ReactNode, Suspense, useRef, useState, ComponentRef } from "react";
-import AnatomyPanel from "../anatomy/AnatomyPanel";
+import SidePanel from "../anatomy/SidePanel";
 import HeartModel from "./HeartModel";
 
 class ModelBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
@@ -100,7 +100,7 @@ export default function HeartViewer() {
         Display stand hidden.
       </p>
       </div>
-      <AnatomyPanel />
+      <SidePanel />
     </main>
   );
 }

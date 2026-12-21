@@ -10,7 +10,7 @@ export default function AnatomyPanel() {
   const selected = structures.find((s) => s.id === id);
 
   return (
-    <aside className="border-t border-slate-700 p-5 lg:w-96 lg:overflow-y-auto lg:border-l lg:border-t-0">
+    <div>
       <h2 className="text-lg font-semibold">Anatomy</h2>
       <p className="mt-1 text-sm text-slate-400">
         Choose a structure to read about it. This model is one piece, so parts are not highlighted.
@@ -51,6 +51,6 @@ export default function AnatomyPanel() {
           </div>
         </section>
       ))}
-    </aside>
+    </div>
   );
 }
