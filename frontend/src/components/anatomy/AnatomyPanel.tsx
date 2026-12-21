@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { structures } from "@/lib/anatomy";
+import { structures as builtIn } from "@/lib/anatomy";
+import { useApi } from "@/services/api";
 
 const GROUPS = ["Chamber", "Great vessel", "Valve", "Wall"] as const;
 
 export default function AnatomyPanel() {
   const [id, setId] = useState<string | null>(null);
+  const structures = useApi("/anatomy", builtIn);
   const selected = structures.find((s) => s.id === id);
 
   return (

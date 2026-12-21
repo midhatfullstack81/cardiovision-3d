@@ -60,6 +60,7 @@ export default function HeartViewer() {
       <header className="px-5 py-4">
         <h1 className="text-xl font-semibold">CardioVision 3D</h1>
         <Link href="/diseases" className="text-sm underline">Disease library</Link>
+        <Link href="/ecg" className="ml-4 text-sm underline">ECG viewer</Link>
         <p className="text-sm text-slate-400">
           Drag to rotate, scroll or pinch to zoom. Educational visualization, not for diagnosis.
         </p>

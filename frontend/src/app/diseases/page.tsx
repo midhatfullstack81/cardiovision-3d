@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Condition, conditions, healthy } from "@/lib/diseases";
+import { Condition, conditions as builtIn, healthy as builtInHealthy } from "@/lib/diseases";
+import { useApi } from "@/services/api";
+
+const BUILT_IN = [builtInHealthy, ...builtIn];
 
 const FIELDS = [
   ["description", "Description"],
@@ -38,7 +41,8 @@ function Card({ item }: { item: Condition }) {
 }
 
 export default function DiseasesPage() {
-  const [id, setId] = useState(conditions[0].id);
+  const [healthy, ...conditions] = useApi("/diseases", BUILT_IN);
+  const [id, setId] = useState(builtIn[0].id);
   const selected = conditions.find((c) => c.id === id)!;
 
   return (
